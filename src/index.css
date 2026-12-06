@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite/*";
+
+
+@layer base {
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-bold);
+  }h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-bold);
+  }h3 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+@utility container{
+  max-width: 1400px;
+  padding: 0px 50px;
+  margin: auto;
+}
+
+*{
+  scroll-behavior: smooth;
+}
+
+body{
+  background-color: #f0f2f5;
+}
