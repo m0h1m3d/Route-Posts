@@ -1,34 +1,53 @@
 import { Button, Label, Select, TextInput } from "flowbite-react";
 import { useForm } from "react-hook-form";
 import { IoMdPersonAdd } from "react-icons/io";
+import { MdOutlineAttachEmail } from "react-icons/md";
+import { TbLockPassword } from "react-icons/tb";
+
+import { FaSpinner } from "react-icons/fa";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registerSchema, type registerDataType } from "./Schema/registerSchema";
+import { signUp } from "./api/register.api";
+import { useState } from "react";
+import { toast } from "react-toastify";
 
 export default function RegisterC() {
-  const {register, handleSubmit} = useForm({
-    defaultValues:{
+  const [isLoading, setIsLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<registerDataType>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
       name: "",
       email: "",
       password: "",
       rePassword: "",
       dateOfBirth: "",
-      gender: "female"
+      gender: "female",
+    },
+  });
+
+  async function onSubmit(data: registerDataType) {
+    setIsLoading(true);
+    try {
+      const payload = await signUp(data);
+      console.log(payload);
+      if (payload.success) toast.success("account created");
+    } catch (error) {
+      toast.error(error.response.data.message || "something went wrong");
+    } finally {
+      setIsLoading(false);
     }
-  })
-
-  type RegisterData = {
-    name: string;
-    email: string;
-    password: string;
-    rePassword: string;
-    dateOfBirth: string;
-    gender:"male" | "female";
-  }
-
-  function onSubmit(data: RegisterData) {
-    console.log(data);
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex w-full mx-auto flex-col gap-2">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex w-full mx-auto flex-col gap-2"
+    >
       <div>
         <div className=" block">
           <Label color="black" htmlFor="name">
@@ -36,7 +55,7 @@ export default function RegisterC() {
           </Label>
         </div>
         <TextInput
-        icon={IoMdPersonAdd}
+          icon={IoMdPersonAdd}
           theme={{
             field: {
               input: {
@@ -51,6 +70,14 @@ export default function RegisterC() {
           type="text"
           shadow
         />
+        {errors.name && (
+          <div
+            className="p-4 m-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            <span className="font-medium">{errors.name?.message}</span>
+          </div>
+        )}
       </div>
 
       <div>
@@ -60,6 +87,7 @@ export default function RegisterC() {
           </Label>
         </div>
         <TextInput
+          icon={MdOutlineAttachEmail}
           theme={{
             field: {
               input: {
@@ -74,6 +102,14 @@ export default function RegisterC() {
           type="email"
           shadow
         />
+        {errors.email && (
+          <div
+            className="p-4 m-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            <span className="font-medium">{errors.email?.message}</span>
+          </div>
+        )}
       </div>
 
       <div>
@@ -83,6 +119,7 @@ export default function RegisterC() {
           </Label>
         </div>
         <TextInput
+          icon={TbLockPassword}
           theme={{
             field: {
               input: {
@@ -97,6 +134,14 @@ export default function RegisterC() {
           type="password"
           shadow
         />
+        {errors.password && (
+          <div
+            className="p-4 m-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            <span className="font-medium">{errors.password?.message}</span>
+          </div>
+        )}
       </div>
 
       <div>
@@ -120,6 +165,14 @@ export default function RegisterC() {
           type="password"
           shadow
         />
+        {errors.rePassword && (
+          <div
+            className="p-4 m-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            <span className="font-medium">{errors.rePassword?.message}</span>
+          </div>
+        )}
       </div>
 
       <div>
@@ -143,6 +196,14 @@ export default function RegisterC() {
           type="date"
           shadow
         />
+        {errors.dateOfBirth && (
+          <div
+            className="p-4 m-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            <span className="font-medium">{errors.dateOfBirth?.message}</span>
+          </div>
+        )}
       </div>
 
       <div>
@@ -167,10 +228,21 @@ export default function RegisterC() {
           <option value="male">Male</option>
           <option value="female">Female</option>
         </Select>
+        {errors.gender && (
+          <div
+            className="p-4 m-2 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            <span className="font-medium">{errors.gender?.message}</span>
+          </div>
+        )}
       </div>
 
-      <Button className="bg-gray-700! my-3" type="submit">
-        Register
+      <Button
+        className="w-full rounded-xl py-3 text-base font-extrabold text-white transition disabled:opacity-60 bg-[#00298d] hover:bg-[#001f6b] cursor-pointer"
+        type="submit"
+      >
+        {isLoading ? <FaSpinner className="animate-spin" /> : "Register"}
       </Button>
     </form>
   );

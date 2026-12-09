@@ -3,21 +3,27 @@ import './App.css'
 import Home from './Features/Home/Home'
 import Layout from './Components/Layout/Layout'
 import Profile from './Features/Profile/Profile'
-import RegisterC from './Features/Auth/Register/RegisterC'
+import {ToastContainer} from 'react-toastify';
+import Feed from './Features/Feed/Feed'
+import ProtectedRoute from './Components/Ui/ProtectedRoute'
+import Notifications from './Features/Notifications/Notifications'
+import MainRoute from './Components/Ui/MainRoute'
 
 function App() {
 
   const routes = createBrowserRouter([
-    {path: '/', element: <Home ></Home>},
+    {path: '/', element: <MainRoute><Home ></Home></MainRoute>},
     {element: <Layout></Layout>, children: [
-      {path: '/profile', element: <Profile></Profile>},
-      {path: '/register', element: <RegisterC></RegisterC>},
+      {path: '/profile', element: <ProtectedRoute><Profile></Profile></ProtectedRoute>},
+      {path: '/feed', element: <ProtectedRoute><Feed></Feed></ProtectedRoute>},
+      {path: '/notifications', element: <ProtectedRoute><Notifications></Notifications></ProtectedRoute>},
     ]},
   ])
 
 
   return (
     <>
+    <ToastContainer />
     <RouterProvider router={routes} >
     </RouterProvider>
     </>

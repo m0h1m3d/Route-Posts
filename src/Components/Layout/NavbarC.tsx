@@ -9,44 +9,83 @@ import {
   NavbarCollapse,
   NavbarToggle,
 } from "flowbite-react";
-import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { authContext } from "../../Features/Context/authcontext";
+import { IoHomeOutline } from "react-icons/io5";
+import { IoPersonOutline } from "react-icons/io5";
+import { LuMessageCircle } from "react-icons/lu";
+import { IoIosMenu } from "react-icons/io";
 
 export default function NavbarC() {
+  const data = useContext(authContext);
+  const navigate = useNavigate();
+  if (!data) throw new Error("no context");
+
+  const { user, setUser, setLogin } = data;
+
+  function logOut() {
+    localStorage.removeItem("userToken");
+    localStorage.removeItem("userData");
+    setUser(null);
+    setLogin(null);
+    navigate("/");
+  }
+  const getLinkClasses = ({ isActive }: {isActive: boolean}) =>
+    `flex items-center gap-1 transition-all font-extrabold px-3 py-2 rounded-xl ${
+      isActive
+        ? "text-[#1F6FE5] bg-white"
+        : "text-slate-600 hover:text-slate-900"
+    }`;
   return (
-    <Navbar fluid rounded>
+    <Navbar fluid rounded className="bg-white/95! ">
       <NavbarBrand href="https://flowbite-react.com">
-        <span className='text-white'>Social</span>
+        <img src="/logo.png" className="h-10 mr-3 rounded" alt="logo" />
+        <h3>Route Posts</h3>
       </NavbarBrand>
-      <div className="flex md:order-2">
+      <div className="flex gap-1 bg-slate-50 border-[0.5px] border-slate-400 transition-all hover:bg-slate-100 rounded-full p-1 items-center md:order-2">
+        
         <Dropdown
           arrowIcon={false}
           inline
           label={
-            <Avatar
-              alt="User settings"
-              img="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
-              rounded
-            />
+          <div className="flex items-center cursor-pointer transition-all"> <Avatar alt="User settings" img="/def-pf.png" rounded 
+          /><span className="text-sm">{user?.username}</span>
+        <IoIosMenu className="text-xl text-slate-500"/></div>
+
           }
         >
-          <DropdownHeader>
-            <span className="block text-sm">Bonnie Green</span>
-            <span className="block truncate text-sm font-medium">
-              name@flowbite.com
-            </span>
-          </DropdownHeader>
+          {user && (
+            <DropdownHeader>
+              <span className="block text-sm">{user?.username}</span>
+              <span className="block truncate text-sm font-medium">
+                {user?.email}
+              </span>
+            </DropdownHeader >
+          )}
           <DropdownItem>Profile</DropdownItem>
           <DropdownItem>Settings</DropdownItem>
           <DropdownDivider />
-          <DropdownItem>Log out</DropdownItem>
+          <DropdownItem onClick={logOut}>Log out</DropdownItem>
         </Dropdown>
         <NavbarToggle />
       </div>
 
-      <NavbarCollapse>
-        <Link to="/feed" className='text-white'>Feed</Link>
-        <Link to="/profile" className='text-white'>Profile</Link>
-        <Link to="/notifications" className='text-white'>Notifications</Link>
+      <NavbarCollapse className="bg-slate-100 p-1 rounded-2xl -ml-20">
+        <NavLink to="/feed" className={getLinkClasses}>
+          <IoHomeOutline className="text-xl" />
+          Feed
+        </NavLink>
+
+        <NavLink to="/profile" className={getLinkClasses}>
+          <IoPersonOutline className="text-xl" />
+          Profile
+        </NavLink>
+
+        <NavLink to="/notifications" className={getLinkClasses}>
+          <LuMessageCircle className="text-xl" />
+          Notifications
+        </NavLink>
       </NavbarCollapse>
     </Navbar>
   );

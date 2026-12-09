@@ -1,5 +1,5 @@
 import { useState } from "react";
-import LoginC from "../Auth/Login/Login";
+import LoginC from "../Auth/Login/LoginC";
 import RegisterC from "../Auth/Register/RegisterC";
 import InfoCard from "../../Components/Ui/InfoCard";
 
