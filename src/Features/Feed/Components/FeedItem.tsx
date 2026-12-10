@@ -1,11 +1,11 @@
+import { dateFormatter } from "../../../Utilities/date-foramtter";
 import type { Post } from "../api/Interfaces/feed.interface";
 
 
 export default function FeedItem({post}:{post: Post}) {
-  
 
   return (
-    <div className="bg-white text-white dark:bg-gray-800 border my-10 linkedin-border rounded-lg shadow-sm w-full overflow-hidden">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
   <div className="p-4">
     {/* Post Header */}
     <div className="flex justify-between items-start mb-3">
@@ -16,7 +16,7 @@ export default function FeedItem({post}:{post: Post}) {
             {post.user.name}
           </a>
           <p className="text-xs text-secondary flex items-center">
-            {post.createdAt} • {post.isShare} • 
+            {dateFormatter(post.createdAt)} • {post.isShare} • 
             <svg className="w-3 h-3 text-secondary" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 8a8 8 0 1 0 16 0A8 8 0 0 0 0 8zm8-6.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM6 8a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V8zm5.472.088a1.144 1.144 0 0 0-1.944-.972 1.144 1.144 0 1 0 1.944.972zM4.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" /></svg>
           </p>
         </div>

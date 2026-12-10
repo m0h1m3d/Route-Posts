@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
 import { getFeed } from "./api/feed.api";
-import type { Post } from "./api/Interfaces/feed.interface";
 import FeedItem from "./Components/FeedItem";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
@@ -12,26 +10,22 @@ import { FaUserFriends } from "react-icons/fa";
 import { CiSearch } from "react-icons/ci";
 import { TextInput } from "flowbite-react";
 import { AiOutlineUserAdd } from "react-icons/ai";
+import { useQuery } from "@tanstack/react-query";
+import CreatePost from "../Posts/CreatePost";
 
 export default function Feed() {
-  const [posts, setPosts] = useState<Post[] | null>(null);
-  const [isLoading, setLoading] = useState<boolean>(false);
+  // const token = localStorage.getItem('uesrToken')
+  const { data, isLoading, error, isError } = useQuery({
+    queryKey: ["feed"],
+    queryFn: getFeed,
+    // refetchOnMount: false,
+    // refetchOnWindowFocus: false,
+    refetchInterval: 3000,
 
-  async function getFeeed() {
-    setLoading(true);
-    try {
-      const payload = await getFeed();
-      setPosts(payload?.data?.posts);
-    } catch (error: any) {
-      toast(error.response.data.message);
-    } finally {
-      setLoading(false);
-    }
-  }
+    // enabled: !!token
+  });
 
-  useEffect(() => {
-    getFeeed();
-  }, []);
+  const posts = data?.data.posts;
 
   
 
@@ -71,7 +65,11 @@ export default function Feed() {
       </div>
 
       <div className="space-y-4">
-        {isLoading && <FaSpinner className="animate-spin mx-auto my-50 w-full"/>}
+        <CreatePost />
+        {isLoading && (
+          <FaSpinner className="animate-spin mx-auto my-50 w-full" />
+        )}
+        {isError && toast.error(error.message)}
         {posts?.map((post) => (
           <FeedItem key={post._id} post={post}></FeedItem>
         ))}
@@ -339,3 +337,29 @@ export default function Feed() {
     </div>
   );
 }
+
+{
+  /* {isLoading && <FaSpinner className="animate-spin mx-auto my-50 w-full"/>}
+        {posts?.map((post) => (
+          <FeedItem key={post._id} post={post}></FeedItem>
+        ))} */
+}
+
+// const [posts, setPosts] = useState<Post[] | null>(null);
+// const [isLoading, setLoading] = useState<boolean>(false);
+
+// async function getFeeed() {
+//   setLoading(true);
+//   try {
+//     const payload = await getFeed();
+//     setPosts(payload?.data?.posts);
+//   } catch (error: any) {
+//     toast(error.response.data.message);
+//   } finally {
+//     setLoading(false);
+//   }
+// }
+
+// useEffect(() => {
+//   getFeeed();
+// }, []);
