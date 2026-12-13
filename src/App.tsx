@@ -17,6 +17,7 @@ function App() {
       {path: '/profile', element: <ProtectedRoute><Profile></Profile></ProtectedRoute>},
       {path: '/feed', element: <ProtectedRoute><Feed></Feed></ProtectedRoute>},
       {path: '/notifications', element: <ProtectedRoute><Notifications></Notifications></ProtectedRoute>},
+      {path: '/profile', element: <ProtectedRoute><Profile></Profile></ProtectedRoute>},
     ]},
   ])
 

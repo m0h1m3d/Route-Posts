@@ -10,7 +10,7 @@ import {
   NavbarToggle,
 } from "flowbite-react";
 import { useContext } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { authContext } from "../../Features/Context/authcontext";
 import { IoHomeOutline } from "react-icons/io5";
 import { IoPersonOutline } from "react-icons/io5";
@@ -31,7 +31,7 @@ export default function NavbarC() {
     setLogin(null);
     navigate("/");
   }
-  const getLinkClasses = ({ isActive }: {isActive: boolean}) =>
+  const getLinkClasses = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-1 transition-all font-extrabold px-3 py-2 rounded-xl ${
       isActive
         ? "text-[#1F6FE5] bg-white"
@@ -44,26 +44,26 @@ export default function NavbarC() {
         <h3>Route Posts</h3>
       </NavbarBrand>
       <div className="flex gap-1 bg-slate-50 border-[0.5px] border-slate-400 transition-all hover:bg-slate-100 rounded-full p-1 items-center md:order-2">
-        
         <Dropdown
           arrowIcon={false}
           inline
           label={
-          <div className="flex items-center cursor-pointer transition-all"> <Avatar alt="User settings" img="/def-pf.png" rounded 
-          /><span className="text-sm">{user?.username}</span>
-        <IoIosMenu className="text-xl text-slate-500"/></div>
-
+            <div className="flex items-center cursor-pointer transition-all">
+              {" "}
+              <Avatar alt="User settings" img="/def-pf.png" rounded />
+              <span className="text-sm">{user?.username}</span>
+              <IoIosMenu className="text-xl text-slate-500" />
+            </div>
           }
         >
           {user && (
             <DropdownHeader>
-              <span className="block text-sm">{user?.username}</span>
               <span className="block truncate text-sm font-medium">
                 {user?.email}
               </span>
-            </DropdownHeader >
+            </DropdownHeader>
           )}
-          <DropdownItem>Profile</DropdownItem>
+          <Link to={"/profile"} className="text-sm block hover:bg-gray-600  p-4">Profile</Link>
           <DropdownItem>Settings</DropdownItem>
           <DropdownDivider />
           <DropdownItem onClick={logOut}>Log out</DropdownItem>
