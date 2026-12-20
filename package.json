@@ -17,6 +17,7 @@
     "axios": "^1.22.0",
     "flowbite": "^5.0.0",
     "flowbite-react": "^0.12.17",
+    "jwt-decode": "^4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",

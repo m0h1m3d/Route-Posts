@@ -34,7 +34,6 @@ export default function LoginC() {
     setIsLoading(true);
     try {
       const payload = await logIn(data);
-      console.log(payload);
       if (payload.success) toast.success("logged in succesfully");
       localStorage.setItem('userToken', payload.data.token);
       localStorage.setItem('userData', JSON.stringify(payload.data.user));

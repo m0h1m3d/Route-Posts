@@ -16,6 +16,7 @@ import { IoHomeOutline } from "react-icons/io5";
 import { IoPersonOutline } from "react-icons/io5";
 import { LuMessageCircle } from "react-icons/lu";
 import { IoIosMenu } from "react-icons/io";
+import DecodeToken from "../../Utilities/jwtDecode";
 
 export default function NavbarC() {
   const data = useContext(authContext);
@@ -63,7 +64,7 @@ export default function NavbarC() {
               </span>
             </DropdownHeader>
           )}
-          <Link to={"/profile"} className="text-sm block hover:bg-gray-600  p-4">Profile</Link>
+          <Link to={`/profile/${DecodeToken()}`} className="text-sm block hover:bg-gray-600  p-4">Profile</Link>
           <DropdownItem>Settings</DropdownItem>
           <DropdownDivider />
           <DropdownItem onClick={logOut}>Log out</DropdownItem>
@@ -77,7 +78,7 @@ export default function NavbarC() {
           Feed
         </NavLink>
 
-        <NavLink to="/profile" className={getLinkClasses}>
+        <NavLink to={`/profile/${DecodeToken()}`} className={getLinkClasses}>
           <IoPersonOutline className="text-xl" />
           Profile
         </NavLink>

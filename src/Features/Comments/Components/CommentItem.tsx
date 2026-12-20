@@ -23,9 +23,9 @@ export default function CommentItem({ comment }: { comment: Comment }) {
             </p>
           </div>
         </div>
-        <button
+        {/* <button
           aria-label="More options"
-          className="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full p-1.5 -mt-1 -mr-1.5"
+          className="text-gray-500 dark:text-gray-400 hover:bg-white rounded-full p-1.5 -mt-1 -mr-1.5 cursor-pointer"
         >
           <svg
             className="w-5 h-5"
@@ -35,7 +35,7 @@ export default function CommentItem({ comment }: { comment: Comment }) {
           >
             <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z" />
           </svg>
-        </button>
+        </button> */}
       </div>
       {/* Post Content */}
       <div className="text-sm text-primary mb-3 wrap-break">
