@@ -1,40 +1,33 @@
-import { notifyManager, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GetUnreadNotificationsCount } from "./API/get-notifications-unread-count.api";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getNotification } from "./API/get-notification.api";
+import { getNotificationCount } from "./API/get-notifiy-count.api";
 import { dateFormatter } from "../../Utilities/date-foramtter";
-import { markAllNotifRead } from "./API/read-all-notifications.api";
-import { GetNotifications } from "./API/get-notifications.api";
-import { markNotifRead } from "./API/mark-notifications-read.api";
+import { markAllRead, markNotifyRead } from "./API/mark-notify-read.api";
 
 export default function Notifications() {
-  const queryC = useQueryClient();
   const { data } = useQuery({
-    queryKey: ["notifications"],
-    queryFn: GetNotifications,
+    queryKey: ["notify"],
+    queryFn: getNotification,
   });
-  const { data: count } = useQuery({
-    queryKey: ["notificationsCount"],
-    queryFn: GetUnreadNotificationsCount,
+  const { data: dataCount } = useQuery({
+    queryKey: ["notifyCount"],
+    queryFn: getNotificationCount,
   });
-  const { mutate } = useMutation({
-    mutationKey: ["notificationsCount"],
-    mutationFn: markAllNotifRead,
+  const q = useQueryClient();
+  const { mutate: mutateOne } = useMutation({
+    mutationFn: markNotifyRead,
     onSuccess: () => {
-      queryC.invalidateQueries({ queryKey: ["notifications"] });
+      q.invalidateQueries({ queryKey: ["notify"] });
+      q.invalidateQueries({ queryKey: ["notifyCount"] });
     },
   });
-  const { mutate:mutateOne } = useMutation({
-    mutationKey: ["notificationsCount"],
-    mutationFn: ()=> markNotifRead(data?.data.notifications.id),
+  const { mutate: mutateAll } = useMutation({
+    mutationFn: markAllRead,
     onSuccess: () => {
-      queryC.invalidateQueries({ queryKey: ["notifications"] });
-      queryC.invalidateQueries({ queryKey: ["notificationsCount"] });
+      q.invalidateQueries({ queryKey: ["notify"] });
+      q.invalidateQueries({ queryKey: ["notifyCount"] });
     },
   });
-
-
-  function readAll() {
-    mutate();
-  }
 
   return (
     <div className="mx-auto max-w-7xl px-3 py-3.5">
@@ -50,10 +43,7 @@ export default function Notifications() {
                   Realtime updates for likes, comments, shares, and follows.
                 </p>
               </div>
-              <button
-                onClick={readAll}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-              >
+              <button onClick={()=>mutateAll()} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-100 disabled:opacity-60 cursor-pointer sm:w-auto">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width={15}
@@ -75,33 +65,30 @@ export default function Notifications() {
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:items-center">
               <button
-                onClick={GetNotifications}
                 type="button"
-                className="rounded-full px-4 py-1.5 text-sm font-bold transition bg-[#1877f2] text-white"
+                className="rounded-full px-4 py-1.5 text-sm font-bold transition bg-[#1877f2] text-white cursor-pointer"
               >
                 All
               </button>
               <button
                 type="button"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
               >
-                Unread
-                <span className="rounded-full px-2 py-0.5 text-xs bg-white text-[#1877f2]">
-                  {count?.data.unreadCount}
-                </span>
+                <span className="mr-0.5">Unread </span>
+                <span>{dataCount?.data.unreadCount}</span>
               </button>
             </div>
           </div>
           <div className="space-y-2 p-3 sm:p-4">
-            {data?.data.notifications.map((notif) => {
+            {data?.data.notifications.map((notification) => {
               return (
-                <article className="group relative flex gap-3 rounded-xl border p-3 transition sm:rounded-2xl sm:p-4 border-[#dbeafe] bg-[#edf4ff]">
+                <article className="group relative flex gap-3 rounded-xl border p-3 transition sm:rounded-2xl sm:p-4 border-slate-200 bg-white hover:bg-slate-50">
                   <div className="relative shrink-0">
                     <button type="button" className="block cursor-pointer">
                       <img
                         alt="Audit Runner"
                         className="h-11 w-11 rounded-full object-cover"
-                        src={notif.actor.photo}
+                        src={notification.actor.photo}
                       />
                     </button>
                     <span className="absolute -bottom-1 -right-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white ring-2 ring-white text-[#1877f2]">
@@ -129,34 +116,26 @@ export default function Notifications() {
                           type="button"
                           className="font-extrabold hover:text-[#1877f2] hover:underline"
                         >
-                          {notif.actor.name}
+                          {notification.actor.name}
                         </button>{" "}
-                        commented on your post
+                        {notification.type === "comment"
+                          ? "commented on your post"
+                          : notification.type === "like"
+                            ? "Liked your post"
+                            : ""}
                       </p>
                       <div className="flex items-center gap-1.5 sm:gap-2">
                         <span className="text-xs font-semibold text-slate-500">
-                          {dateFormatter(notif.createdAt)}
+                          {dateFormatter(notification.createdAt)}
                         </span>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={20}
-                          height={20}
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="lucide lucide-dot text-[#1877f2]"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12.1" cy="12.1" r={1} />
-                        </svg>
                       </div>
                     </div>
                     <p className="mt-0.5 text-sm text-slate-600">hh</p>
                     <div className="mt-2 flex items-center gap-2">
-                      <button onClick={()=>mutateOne(notify.actor._id)} className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1 text-xs font-bold text-[#1877f2] ring-1 ring-[#dbeafe] transition hover:bg-[#e7f3ff]">
+                      <span
+                        onClick={() => mutateOne(notification._id)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 cursor-pointer bg-slate-100 p-1 rounded hover:bg-slate-200 transition-all"
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width={13}
@@ -173,7 +152,7 @@ export default function Notifications() {
                           <path d="M20 6 9 17l-5-5" />
                         </svg>
                         Mark as read
-                      </button>
+                      </span>
                     </div>
                   </div>
                 </article>

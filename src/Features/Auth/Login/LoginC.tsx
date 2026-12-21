@@ -10,6 +10,7 @@ import { loginSchema, type loginDataType } from "./Schema/loginSchema";
 import logIn from "./api/login.api";
 import { useNavigate } from "react-router-dom";
 import { authContext } from "../../Context/authcontext";
+import axios from "axios";
 
 export default function LoginC() {
   const navigate = useNavigate();
@@ -28,20 +29,24 @@ export default function LoginC() {
   const auth = useContext(authContext);
   if (!auth) throw new Error("no context");
 
-  const {setLogin, setUser } = auth;
+  const { setLogin, setUser } = auth;
 
   async function onSubmit(data: loginDataType) {
     setIsLoading(true);
     try {
       const payload = await logIn(data);
       if (payload.success) toast.success("logged in succesfully");
-      localStorage.setItem('userToken', payload.data.token);
-      localStorage.setItem('userData', JSON.stringify(payload.data.user));
-      setLogin(payload.data.token)
-      setUser(payload.data.user)
+      localStorage.setItem("userToken", payload.data.token);
+      localStorage.setItem("userData", JSON.stringify(payload.data.user));
+      setLogin(payload.data.token);
+      setUser(payload.data.user);
       navigate("/feed");
-    } catch (error: any) {
-      toast.error(error.response.data.message || "something went wrong");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Something went wrong");
+      } else {
+        toast.error("Something went wrong");
+      }
     } finally {
       setIsLoading(false);
     }

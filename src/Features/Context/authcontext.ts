@@ -1,8 +1,8 @@
 import { createContext, type Dispatch, type SetStateAction } from "react";
 
 export type userDataType =  {
-    username: string;
-    email: string;
+    username: string,
+    email: string,
   } 
 type authContextType = {
   isLogin: string | null;

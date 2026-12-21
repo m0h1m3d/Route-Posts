@@ -18,13 +18,14 @@ import { LuMessageCircle } from "react-icons/lu";
 import { IoIosMenu } from "react-icons/io";
 import DecodeToken from "../../Utilities/jwtDecode";
 import { useQuery } from "@tanstack/react-query";
-import { GetNotifications } from "../../Features/Notifications/API/get-notifications.api";
+import { getNotification } from "../../Features/Notifications/API/get-notification.api";
 
 export default function NavbarC() {
   const { data:notif } = useQuery({
       queryKey: ["notifications"],
-      queryFn: GetNotifications,
+      queryFn: getNotification,
     });
+    
   const data = useContext(authContext);
   const navigate = useNavigate();
   if (!data) throw new Error("no context");

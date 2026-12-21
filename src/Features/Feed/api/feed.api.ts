@@ -11,6 +11,8 @@ export async function getFeed():Promise<FeedRes>{
             Authorization: `Bearer ${token}`
         }
     });
+    // console.log(data);
+    
 
     return data;
 }

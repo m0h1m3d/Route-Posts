@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { IoMdPersonAdd } from "react-icons/io";
 import { MdOutlineAttachEmail } from "react-icons/md";
 import { TbLockPassword } from "react-icons/tb";
-
+import axios from "axios";
 import { FaSpinner } from "react-icons/fa";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,10 +34,13 @@ export default function RegisterC() {
     setIsLoading(true);
     try {
       const payload = await signUp(data);
-      console.log(payload);
       if (payload.success) toast.success("account created");
     } catch (error) {
-      toast.error(error.response.data.message || "something went wrong");
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Something went wrong");
+      } else {
+        toast.error("Something went wrong");
+      }
     } finally {
       setIsLoading(false);
     }

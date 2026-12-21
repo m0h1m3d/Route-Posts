@@ -8,10 +8,10 @@ export default function AuthContextProvider({
 }) {
   const [isLogin, setLogin] = useState<string | null>(()=>localStorage.getItem('userToken'));
   const [user, setUser] = useState<userDataType | null>(() => {
-    const savedData = localStorage.getItem('userData');
-    return savedData;
-  })
+  const savedUser = localStorage.getItem("userData");
 
+  return savedUser ? JSON.parse(savedUser) : null;
+});
   return (
     <authContext.Provider value={{ isLogin, setLogin, user, setUser }}>
       {children}
