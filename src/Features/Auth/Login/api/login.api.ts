@@ -3,7 +3,7 @@ import type { loginDataType } from "../Schema/loginSchema";
 
 
 export default async function logIn(formData: loginDataType) {
-    const {data} = await axios.post('https://route-posts.routemisr.com/users/signin', formData)
+    const {data} = await axios.post(`${import.meta.env.VITE_API_URL}/users/signin`, formData)
 
     return data
 }

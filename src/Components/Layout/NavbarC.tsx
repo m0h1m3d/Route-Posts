@@ -17,8 +17,14 @@ import { IoPersonOutline } from "react-icons/io5";
 import { LuMessageCircle } from "react-icons/lu";
 import { IoIosMenu } from "react-icons/io";
 import DecodeToken from "../../Utilities/jwtDecode";
+import { useQuery } from "@tanstack/react-query";
+import { GetNotifications } from "../../Features/Notifications/API/get-notifications.api";
 
 export default function NavbarC() {
+  const { data:notif } = useQuery({
+      queryKey: ["notifications"],
+      queryFn: GetNotifications,
+    });
   const data = useContext(authContext);
   const navigate = useNavigate();
   if (!data) throw new Error("no context");
@@ -84,7 +90,12 @@ export default function NavbarC() {
         </NavLink>
 
         <NavLink to="/notifications" className={getLinkClasses}>
-          <LuMessageCircle className="text-xl" />
+        
+          <div className="relative">
+            <span className="absolute right-2 -top-2 inline-flex min-w-4 items-center justify-center rounded-full bg-[#ef4444] px-1 text-2xs z-2 font-black leading-4 text-white">{notif?.data.notifications.length}</span>
+          <LuMessageCircle className="text-xl relative"/>
+          </div>
+
           Notifications
         </NavLink>
       </NavbarCollapse>

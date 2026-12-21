@@ -10,20 +10,10 @@ import { FaUserFriends } from "react-icons/fa";
 import { CiSearch } from "react-icons/ci";
 import { TextInput } from "flowbite-react";
 import { AiOutlineUserAdd } from "react-icons/ai";
-import { useQuery } from "@tanstack/react-query";
 import CreatePost from "../Posts/CreatePost";
-// {children}:{children:React.ReactElement}
+import useQueryFetch from "../Hooks/useQueryFetch";
 export default function Feed() {
-  // const token = localStorage.getItem('uesrToken')
-  const { data, isLoading, error, isError } = useQuery({
-    queryKey: ["feed"],
-    queryFn: getFeed,
-    // refetchOnMount: false,
-    // refetchOnWindowFocus: false,
-    refetchInterval: 3000,
-
-    // enabled: !!token
-  });
+  const { data, isLoading, error, isError } = useQueryFetch('feed', getFeed)
 
   const posts = data?.data.posts;
 

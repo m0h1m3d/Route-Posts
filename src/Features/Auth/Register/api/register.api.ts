@@ -3,7 +3,7 @@ import type { registerDataType } from "../Schema/registerSchema";
 
 export async function signUp(formData: registerDataType) {
   const { data } = await axios.post(
-    "https://route-posts.routemisr.com/users/signup",
+    `${import.meta.env.VITE_API_URL}/users/signup`,
     formData,
   );
   return data;

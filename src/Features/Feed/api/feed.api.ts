@@ -6,7 +6,7 @@ export async function getFeed():Promise<FeedRes>{
     if(!token)
         throw new Error("no token")
 
-    const {data} = await axios.get("https://route-posts.routemisr.com/posts",{
+    const {data} = await axios.get(`${import.meta.env.VITE_API_URL}/posts`,{
         headers:{
             Authorization: `Bearer ${token}`
         }

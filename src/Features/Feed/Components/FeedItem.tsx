@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import DecodeToken from "../../../Utilities/jwtDecode";
 import DropDownCom from "../../Comments/Components/DropDownCom";
-import { LikePost } from "../../Posts/api/like-post.api";
+import { likePost } from "../../Posts/api/like-post.api";
 
 export default function FeedItem({ post }: { post: Post }) {
   const [viewAll, setView] = useState<boolean>(false);
@@ -24,7 +24,7 @@ export default function FeedItem({ post }: { post: Post }) {
   });
   const { mutate, data: likedData } = useMutation({
     mutationKey: ["feed", post._id],
-    mutationFn: () => LikePost(post._id),
+    mutationFn: () => likePost(post._id),
   });
 
   function toggleView() {
